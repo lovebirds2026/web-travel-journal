@@ -1,6 +1,6 @@
 <!doctype html>
-{% set active_page = "index" %}
-
+<html lang="en">
+<meta charset="utf-8">
 <title>{% block title %}{% endblock %}{{ title }} - Friends' Travel Journal</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='lovebirds_ico.ico') }}">
@@ -8,7 +8,7 @@
 
 <nav>
   <div class="top-row">
-    <div class="logo"><img src="{{ url_for('static', filename='lovebirds_ico.ico') }}" width="80" /></div>
+    <div class="logo"><img src="{{ url_for('static', filename='lovebirds_ico.ico') }}" width="80" alt=""></div>
     <h1 class="site-title">Friends' Travel Journal</h1>
 
     <div class="account-menu">
@@ -30,7 +30,7 @@
     <li class="{{ 'active' if request.path == '/places' }}"><a href="{{ url_for('logged.places') }}">Browse Places</a></li>
   {% if g.user %}
     <li class="{{ 'active' if request.path.startswith('/places/edit') }}"><a href="{{ url_for('logged.add_edit_place') }}"><i>Add</i></a></li>
-    <li class="{{ 'active' if request.path == '/travels' }}"><a href="{{ url_for('logged.travels') }}">My travels:</a></li>
+    <li class="{{ 'active' if request.path == '/travels' }}"><a href="{{ url_for('logged.travels') }}">My travels</a></li>
     <li class="{{ 'active' if request.path.startswith('/travels/edit') }}"><a href="{{ url_for('logged.add_edit_travel') }}"><i>Add</i></a></li>
     <li class="{{ 'active' if request.path == '/photos' }}"><a href="{{ url_for('logged.photos') }}">My Photos</a></li>
     <li class="{{ 'active' if request.path == '/photos/add' }}"><a href="{{ url_for('logged.add_photos') }}"><i>Add</i></a></li>
@@ -43,7 +43,8 @@
 
   <!-- Admin submenu -->
   {% if g.user.is_admin and request.path.startswith('/admin') %}
-  <ul>Admin menu:
+  <ul>
+    <li>Admin menu:</li>
     <li class="{{ 'active' if request.path == '/admin/users/list' }}"><a href="{{ url_for('admin.list_users') }}">Users</a></li>
     <li class="{{ 'active' if request.path == '/admin/continents/list' }}"><a href="{{ url_for('admin.list_continents') }}">Continents:</a></li>
     <li class="{{ 'active' if request.path == '/admin/continents/edit' }}"><a href="{{ url_for('admin.add_edit_continent') }}"><i>Add</i></a></li>
@@ -54,7 +55,7 @@
   {% endif %}
 </nav>
 
-<section class="content">
+<main class="content">
   <header>
     {{ header }}
     {% block header %}{% endblock %}
@@ -65,6 +66,10 @@
     </div>
   {% endfor %}
   {% block content %}{% endblock %}
-</section>
+</main>
+
+<footer>
+  <small>&copy; 2027 Lovebirds &middot; See the About page for contact</small>
+</footer>
 
 {% block scripts %}{% endblock %}
